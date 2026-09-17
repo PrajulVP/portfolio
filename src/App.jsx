@@ -160,40 +160,21 @@ export default function App() {
         
         {/* Top Header Block: Profile & Interactive Dashboard */}
         <header className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-          {/* Column 1: Standalone Profile Photo Card (Col span 3) - Enlarged Image */}
-          <div className="md:col-span-3 flex flex-col p-3 rounded-3xl bg-zinc-950/50 border border-zinc-900/80 relative overflow-hidden group shadow-xl">
-            {/* Ambient Background Glow inside the card */}
-            <div className="absolute inset-0 bg-gradient-to-tr from-indigo-500/10 via-purple-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
-            
-            {/* The photo itself fills almost the whole card width */}
-            <div className="relative group/image flex-shrink-0 w-full overflow-hidden rounded-2xl aspect-[4/5] mb-3">
-              <div className="absolute -inset-1.5 bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500 rounded-2xl blur-md opacity-20 group-hover/image:opacity-40 transition duration-700 pointer-events-none" />
-              <img 
-                src="/photo.png" 
-                alt="Prajul V P" 
-                className="relative w-full h-full object-cover rounded-2xl border border-zinc-900 shadow-xl bg-zinc-900" 
-              />
-            </div>
-            
-            <div className="px-2 pb-1.5 z-10 relative space-y-2.5">
-              <div className="flex items-center justify-between">
-                <span className="text-xs text-white font-mono flex items-center gap-1 font-semibold">
-                  <MapPin size={11} className="text-indigo-400" /> Thrissur, Kerala
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* Column 2: Bio & Profile details (Col span 5) */}
-          <div className="md:col-span-5 flex flex-col justify-between p-6 rounded-3xl bg-zinc-900/15 border border-zinc-900/60 space-y-6">
+          {/* Column 1: Bio & Profile details (Col span 7) */}
+          <div className="md:col-span-7 flex flex-col justify-between p-6 md:p-8 rounded-3xl bg-zinc-900/15 border border-zinc-900/60 space-y-6">
             <div className="space-y-4">
-              {/* Online status indicator */}
-              <div className="flex items-center gap-2 bg-zinc-900/80 border border-zinc-850 px-3 py-1 rounded-full text-[10px] font-mono font-medium self-start">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                </span>
-                <span className="text-emerald-400 font-semibold">Available for Opportunities</span>
+              {/* Status indicator & Location badge */}
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2 bg-zinc-900/80 border border-zinc-850 px-3 py-1 rounded-full text-[10px] font-mono font-medium">
+                  <span className="relative flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                  </span>
+                  <span className="text-emerald-400 font-semibold">Available for Opportunities</span>
+                </div>
+                <div className="flex items-center gap-1.5 text-xs text-zinc-300 font-mono font-semibold bg-zinc-950/80 border border-zinc-900 px-3 py-1 rounded-full">
+                  <MapPin size={12} className="text-indigo-400" /> Thrissur, Kerala
+                </div>
               </div>
 
               {/* Profile Intro */}
@@ -232,7 +213,7 @@ export default function App() {
               </div>
 
               {/* Contact Details Quick Cards */}
-              <div className="grid grid-cols-2 gap-2.5 text-[10px] font-mono text-zinc-500">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[10px] font-mono text-zinc-500">
                 <a 
                   href="mailto:prajulsankar4@gmail.com" 
                   className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-zinc-950/80 border border-zinc-900 hover:border-indigo-500/30 hover:text-white transition-all truncate"
@@ -251,8 +232,8 @@ export default function App() {
             </div>
           </div>
 
-          {/* Column 3: Interactive Terminal Console (Col span 4) */}
-          <div className="md:col-span-4 w-full flex">
+          {/* Column 2: Interactive Terminal Console (Col span 5) */}
+          <div className="md:col-span-5 w-full flex">
             <TerminalConsole />
           </div>
         </header>
