@@ -250,7 +250,7 @@ export default function App() {
                   <span style={{ color: 'var(--text-primary)' }}>Available for Software Engineer Roles</span>
                 </div>
                 <div className="inline-flex items-center gap-1.5 text-[11px] font-mono surface-muted px-3 py-1 rounded-full" style={{ color: 'var(--text-muted)' }}>
-                  <MapPin size={12} className="text-blue-600 dark:text-blue-400" /> Kachery, Thrissur, Kerala
+                  <MapPin size={12} className="text-blue-600 dark:text-blue-400" /> Thrissur, Kerala, India
                 </div>
               </div>
 
@@ -417,7 +417,7 @@ export default function App() {
           <div className="h-px my-5" style={{ backgroundColor: 'var(--border-subtle)' }} />
 
           <div className="flex flex-col sm:flex-row justify-between items-center gap-3 text-[10px] font-mono" style={{ color: 'var(--text-muted)' }}>
-            <div>&copy; {new Date().getFullYear()} Prajul V P • Kachery, Thrissur, Kerala</div>
+            <div>&copy; {new Date().getFullYear()} Prajul V P • Thrissur, Kerala, India</div>
             <div className="flex items-center gap-2">
               <span className="px-2 py-0.5 rounded surface-muted">React</span>
               <span className="px-2 py-0.5 rounded surface-muted">Tailwind</span>
