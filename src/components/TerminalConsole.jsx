@@ -1,22 +1,22 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Terminal as TerminalIcon, ChevronRight } from 'lucide-react';
 
 export default function TerminalConsole() {
   const [history, setHistory] = useState([
     { type: 'input', text: 'help' },
-    { type: 'output', text: 'Welcome to Prajul\'s interactive console. Type a command or click a shortcut below.' },
-    { type: 'output', text: 'Available commands: [about], [skills], [projects], [contact], [resume], [clear]' }
+    { type: 'output', text: "Welcome to Prajul's interactive console. Type a command or click a shortcut below." },
+    { type: 'output', text: 'Commands: [about], [skills], [projects], [contact], [resume], [clear]' }
   ]);
   const [inputValue, setInputValue] = useState('');
   const scrollContainerRef = useRef(null);
 
   const commandResponses = {
-    help: 'Available commands:\n  about    - Show a brief intro about Prajul\n  skills   - List technical skills and frameworks\n  projects - View key projects and architectures\n  contact  - Get contact details\n  resume   - View/download Prajul\'s resume (PDF)\n  clear    - Clear terminal history',
-    about: 'Prajul V P - Software Engineer.\nSpecializes in backend engineering, database optimization, API integration, and reliable CI/CD workflows. Experienced in Laravel, CodeIgniter, Django, React, and MySQL.',
-    skills: 'Languages & Frameworks:\n  - PHP (Laravel, CodeIgniter)\n  - Python (Django)\n  - JavaScript (React.js)\n  - HTML / CSS / SQL\nTools & Databases:\n  - Git, Jira, CI/CD, REST APIs, Swagger, MySQL, SQLite',
-    projects: 'Featured Projects:\n  - Pharmaceutical Delivery Platform (Laravel, MySQL)\n  - Edusoft ERP Software (CodeIgniter, eSSL biometric, MySQL)\n  - Ecommerce Website (Django, React.js, SQLite)',
-    contact: 'Contact Information:\n  - Email: prajulsankar4@gmail.com\n  - Phone: +91 8921316882\n  - Location: Thrissur, Kerala, India',
-    resume: 'Opening Prajul\'s Resume (PDF) in a new tab...'
+    help: 'Available commands:\n  about    - Show summary & experience\n  skills   - List technical skills and tools\n  projects - View production projects\n  contact  - Get contact details\n  resume   - Open resume (PDF)\n  clear    - Clear terminal history',
+    about: 'Prajul V P - Software Engineer (1.5+ yrs exp).\nLogiprompt Techno Solutions (1 yr 3 mos) | Esaf Cooperative (3 mos) | Inmakes Infotech (4 mos).\nSpecializes in Laravel, CodeIgniter, Django, React, REST APIs, and MySQL.',
+    skills: 'Languages & Frameworks:\n  - PHP (Laravel, CodeIgniter)\n  - Python (Django)\n  - JavaScript (React.js), HTML/CSS, SQL\nTools & Databases:\n  - Git, Jira, CI/CD, REST APIs / Swagger, MySQL, SQLite',
+    projects: 'Production Projects:\n  - Atom Wellness (B2B Pharma Platform - Laravel, MySQL, OSRM, AI/OCR)\n  - Edusoft Institutional ERP (CodeIgniter 3, eSSL biometric, MySQL)',
+    contact: 'Contact Information:\n  - Email: prajulsankar4@gmail.com\n  - Phone: +91 8921316882\n  - Location: Kachery, Thrissur, Kerala, India',
+    resume: "Opening Prajul's Resume (PDF) in a new tab..."
   };
 
   const handleCommand = (cmdText) => {
@@ -55,47 +55,48 @@ export default function TerminalConsole() {
   }, [history]);
 
   return (
-    <div className="glass-panel rounded-xl overflow-hidden shadow-2xl border border-zinc-800/80 font-mono text-xs flex flex-col h-[280px]">
+    <div className="rounded-2xl overflow-hidden shadow-lg dark:shadow-2xl border border-slate-800 bg-[#0B1120] font-mono text-xs flex flex-col w-full h-[310px]">
       {/* Terminal Title Bar */}
-      <div className="bg-zinc-950 px-4 py-2 border-b border-zinc-800/60 flex items-center justify-between">
+      <div className="bg-slate-950 px-4 py-2.5 border-b border-slate-800/80 flex items-center justify-between">
         <div className="flex items-center gap-1.5">
-          <TerminalIcon size={13} className="text-indigo-400" />
-          <span className="text-zinc-400 font-semibold tracking-tight text-[11px]">prajul@console:~</span>
+          <TerminalIcon size={13} className="text-blue-400" />
+          <span className="text-slate-300 font-semibold tracking-tight text-[11px]">prajul@console:~</span>
         </div>
-        <div className="flex gap-1">
-          <span className="w-2.5 h-2.5 rounded-full bg-zinc-800"></span>
-          <span className="w-2.5 h-2.5 rounded-full bg-zinc-800"></span>
-          <span className="w-2.5 h-2.5 rounded-full bg-zinc-800"></span>
+        <div className="flex gap-1.5">
+          <span className="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+          <span className="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+          <span className="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
         </div>
       </div>
 
       {/* Terminal Outputs */}
-      <div 
+      <div
         ref={scrollContainerRef}
-        className="flex-1 p-4 overflow-y-auto space-y-2 text-zinc-300 scrollbar-thin"
+        className="flex-1 p-4 overflow-y-auto space-y-2 text-slate-300"
       >
         {history.map((line, idx) => (
           <div key={idx} className="whitespace-pre-wrap leading-relaxed">
             {line.type === 'input' ? (
-              <div className="flex items-center gap-1.5 text-indigo-400 font-semibold">
+              <div className="flex items-center gap-1.5 text-blue-400 font-semibold">
                 <span>prajulvp@dev:~$</span>
-                <span className="text-zinc-100">{line.text}</span>
+                <span className="text-slate-100">{line.text}</span>
               </div>
             ) : (
-              <div className="text-zinc-400 pl-4 border-l border-zinc-800/60">{line.text}</div>
+              <div className="text-slate-400 pl-3 border-l border-slate-800">{line.text}</div>
             )}
           </div>
         ))}
       </div>
 
       {/* Shortcuts Toolbar */}
-      <div className="px-4 py-1.5 bg-zinc-950/60 border-t border-zinc-900 flex flex-wrap gap-2 items-center">
-        <span className="text-[10px] text-zinc-500 font-bold uppercase tracking-wider">Shortcuts:</span>
+      <div className="px-4 py-2 bg-slate-950/70 border-t border-slate-800/80 flex flex-wrap gap-1.5 items-center">
+        <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider mr-1">Run:</span>
         {['about', 'skills', 'projects', 'contact', 'resume'].map((cmd) => (
           <button
             key={cmd}
+            type="button"
             onClick={() => handleCommand(cmd)}
-            className="px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-[10px] text-zinc-400 hover:text-indigo-400 hover:border-indigo-500/50 hover:bg-indigo-950/20 active:scale-95 transition-all cursor-pointer"
+            className="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[10px] text-slate-300 hover:text-blue-400 hover:border-blue-500/50 active:scale-95 transition-all cursor-pointer"
           >
             {cmd}
           </button>
@@ -103,14 +104,14 @@ export default function TerminalConsole() {
       </div>
 
       {/* Terminal Input */}
-      <form onSubmit={handleSubmit} className="bg-zinc-950 border-t border-zinc-900 flex items-center px-4 py-2">
-        <ChevronRight size={14} className="text-indigo-400 flex-shrink-0 animate-pulse" />
+      <form onSubmit={handleSubmit} className="bg-slate-950 border-t border-slate-800/80 flex items-center px-4 py-2.5">
+        <ChevronRight size={14} className="text-blue-400 flex-shrink-0" />
         <input
           type="text"
           value={inputValue}
           onChange={(e) => setInputValue(e.target.value)}
           placeholder="Type a command..."
-          className="flex-1 bg-transparent border-none outline-none focus:ring-0 text-zinc-200 ml-1 font-mono text-xs placeholder-zinc-600"
+          className="flex-1 bg-transparent border-none outline-none focus:ring-0 text-slate-200 ml-1 font-mono text-xs placeholder-slate-600"
         />
       </form>
     </div>

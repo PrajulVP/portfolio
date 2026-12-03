@@ -1,17 +1,20 @@
-import React from 'react';
-import { Calendar, Building2 } from 'lucide-react';
+import { useState } from 'react';
+import { Calendar, Building2, Clock, ChevronRight } from 'lucide-react';
 
 export default function Experience() {
+  const [selectedIdx, setSelectedIdx] = useState(0);
+
   const jobs = [
     {
       role: "Software Engineer",
       company: "Logiprompt Techno Solutions",
       location: "Trivandrum",
-      period: "July 2025 – Present",
-      isCurrent: true,
+      period: "July 2025 – Oct 2026",
+      duration: "1 yr 3 mos",
+      stack: ["Laravel 12", "CodeIgniter 3", "MySQL", "Swagger", "Git", "Jira", "CI/CD"],
       points: [
-        "Web Application Development: Led development of client-facing Laravel/CodeIgniter applications, engineering a pharmaceutical delivery platform with Swagger APIs and building the Edusoft ERP system with integrated eSSL biometric attendance and examination workflows.",
-        "Code Quality & Collaboration: Delivered scalable, reusable code using Git and Jira, while streamlining deployments through CI/CD pipelines to consistently meet deadlines."
+        "Led development of client-facing Laravel and CodeIgniter applications, engineering Atom Wellness (a 6-role pharmaceutical delivery platform with Swagger APIs, GPS route matching, and OCR/AI integrations) and the Edusoft ERP system with eSSL biometric attendance and exam workflows.",
+        "Delivered scalable, reusable code using Git and Jira while streamlining deployments through CI/CD pipelines to consistently meet deadlines."
       ]
     },
     {
@@ -19,10 +22,11 @@ export default function Experience() {
       company: "Esaf Cooperative",
       location: "Thrissur",
       period: "Mar 2025 – Jun 2025",
-      isCurrent: false,
+      duration: "3 mos",
+      stack: ["System Maintenance", "Network Monitoring", "Firewall Logs", "CCTV", "IT Support"],
       points: [
-        "Gained hands-on experience in IT support, troubleshooting, and system maintenance.",
-        "Collaborated with the IT team and involved in daily IT administrative tasks and learned to work in a structured corporate environment.",
+        "Handled hands-on IT support, hardware/software troubleshooting, and daily system maintenance.",
+        "Collaborated with the IT team on daily administrative tasks in a structured corporate environment.",
         "Assisted in monitoring network infrastructure, including firewall logs and CCTV systems."
       ]
     },
@@ -31,74 +35,121 @@ export default function Experience() {
       company: "Inmakes Infotech",
       location: "Kochi",
       period: "Sep 2024 – Dec 2024",
-      isCurrent: false,
+      duration: "4 mos",
+      stack: ["PHP", "Laravel", "CodeIgniter", "MySQL", "Authentication"],
       points: [
         "Built CRUD modules and integrated MySQL databases using PHP, Laravel, and CodeIgniter.",
-        "Implemented user authentication protocols, form validations, and internal tools."
+        "Implemented user authentication protocols, form validations, and interactive internal tools."
       ]
     }
   ];
 
+  const activeJob = jobs[selectedIdx];
+
   return (
-    <section id="experience" className="scroll-mt-24 space-y-12">
-      {/* Section Header */}
-      <div className="flex items-center gap-2">
-        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-        <h3 className="text-xs uppercase tracking-widest text-zinc-400 font-bold font-mono">03 / Work Experience</h3>
+    <section id="experience" className="scroll-mt-24 space-y-6">
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-2.5">
+          <span className="w-2 h-2 rounded-full bg-blue-500"></span>
+          <h3 className="text-xs uppercase tracking-widest font-bold font-mono" style={{ color: 'var(--text-muted)' }}>
+            02 / Work Experience
+          </h3>
+        </div>
+        <span className="text-[10px] font-mono px-2.5 py-1 rounded-full surface-muted" style={{ color: 'var(--text-muted)' }}>
+          1 yr 6 mos (+ 4 mos Intern)
+        </span>
       </div>
 
-      {/* Timeline Wrapper */}
-      <div className="relative border-l border-zinc-800 ml-4 pl-8 space-y-12 py-2">
-        {jobs.map((job, i) => (
-          <div key={i} className="relative group">
-            {/* Timeline Dot Node */}
-            <div className={`absolute -left-[37px] top-1.5 w-4 h-4 rounded-full border-4 border-black transition-all duration-300 ${
-              job.isCurrent 
-                ? 'bg-indigo-500 pulse-dot' 
-                : 'bg-zinc-800 group-hover:bg-indigo-400 group-hover:border-indigo-950'
-            }`} />
-
-            <div className="glass-panel rounded-2xl p-6 relative overflow-hidden group">
-              {/* Highlight bar */}
-              <div className={`absolute left-0 top-0 bottom-0 w-1 transition-all duration-300 ${
-                job.isCurrent ? 'bg-indigo-500' : 'bg-transparent group-hover:bg-indigo-500/50'
-              }`} />
-
-              <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-4 mb-4">
-                <div>
-                  <h4 className="text-lg font-bold text-white group-hover:text-indigo-400 transition-colors duration-300 flex items-center gap-2">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div className="lg:col-span-4 flex lg:flex-col gap-2.5 overflow-x-auto pb-2 lg:pb-0">
+          {jobs.map((job, idx) => {
+            const isActive = idx === selectedIdx;
+            return (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => setSelectedIdx(idx)}
+                className={`flex-shrink-0 lg:flex-shrink w-64 lg:w-full text-left p-4 rounded-2xl border transition-all duration-200 cursor-pointer flex items-center justify-between gap-3 ${
+                  isActive ? 'border-blue-500 shadow-sm' : 'surface-card hover:border-blue-500/40'
+                }`}
+                style={isActive ? { backgroundColor: 'var(--accent-soft)' } : undefined}
+              >
+                <div className="min-w-0">
+                  <div
+                    className="text-sm font-bold truncate"
+                    style={{ color: isActive ? 'var(--accent)' : 'var(--text-primary)' }}
+                  >
+                    {job.company}
+                  </div>
+                  <div className="text-xs truncate mt-0.5" style={{ color: 'var(--text-muted)' }}>
                     {job.role}
-                    {job.isCurrent && (
-                      <span className="text-[10px] bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 px-2 py-0.5 rounded font-mono font-medium">
-                        Active Role
-                      </span>
-                    )}
-                  </h4>
-                  <div className="flex items-center gap-2 text-xs text-zinc-500 mt-1 font-medium">
-                    <span className="flex items-center gap-1"><Building2 size={13} /> {job.company}</span>
-                    <span>•</span>
-                    <span>{job.location}</span>
+                  </div>
+                  <div className="inline-flex items-center gap-1 text-[10px] font-mono text-blue-600 dark:text-blue-400 mt-1.5 font-semibold">
+                    <Clock size={10} />
+                    <span>{job.duration}</span>
                   </div>
                 </div>
+                <ChevronRight
+                  size={15}
+                  className={`hidden lg:block flex-shrink-0 transition-transform ${
+                    isActive ? 'text-blue-500 translate-x-0.5' : 'opacity-40'
+                  }`}
+                />
+              </button>
+            );
+          })}
+        </div>
 
-                <div className="flex items-center gap-1.5 text-xs font-mono text-indigo-400 bg-indigo-950/20 border border-indigo-900/30 px-3 py-1 rounded-full self-start md:self-auto">
-                  <Calendar size={12} />
-                  <span>{job.period}</span>
-                </div>
+        <div className="lg:col-span-8 surface-card rounded-2xl p-6 sm:p-7 space-y-5 relative overflow-hidden">
+          <div className="absolute left-0 top-0 bottom-0 w-1 bg-blue-500" />
+
+          <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-3">
+            <div>
+              <h4 className="text-lg sm:text-xl font-bold font-display" style={{ color: 'var(--text-primary)' }}>
+                {activeJob.role}
+              </h4>
+              <div className="flex flex-wrap items-center gap-2 text-xs mt-1 font-medium" style={{ color: 'var(--text-secondary)' }}>
+                <span className="flex items-center gap-1.5">
+                  <Building2 size={13} className="text-blue-600 dark:text-blue-400" /> {activeJob.company}
+                </span>
+                <span>•</span>
+                <span style={{ color: 'var(--text-muted)' }}>{activeJob.location}</span>
               </div>
+            </div>
 
-              {/* Achievements list */}
-              <ul className="space-y-3 text-sm text-zinc-400 leading-relaxed font-normal">
-                {job.points.map((pt, pIdx) => (
-                  <li key={pIdx} className="flex items-start gap-2.5">
-                    <span className="text-indigo-500 select-none mt-1.5 text-[10px]">▪</span>
-                    <span>{pt}</span>
-                  </li>
-                ))}
-              </ul>
+            <div className="flex flex-wrap items-center gap-2 self-start">
+              <span className="flex items-center gap-1.5 text-[11px] font-mono text-blue-700 dark:text-blue-300 bg-blue-500/10 border border-blue-500/30 px-2.5 py-1 rounded-full">
+                <Calendar size={11} />
+                <span>{activeJob.period}</span>
+              </span>
+              <span className="flex items-center gap-1 text-[11px] font-mono text-blue-700 dark:text-blue-300 bg-blue-500/10 border border-blue-500/30 px-2.5 py-1 rounded-full font-semibold">
+                <Clock size={11} />
+                <span>{activeJob.duration}</span>
+              </span>
             </div>
           </div>
-        ))}
+
+          <ul className="space-y-3 text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+            {activeJob.points.map((pt, pIdx) => (
+              <li key={pIdx} className="flex items-start gap-2.5">
+                <span className="text-blue-600 dark:text-blue-400 select-none mt-1 text-[10px]">▪</span>
+                <span>{pt}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="pt-4 border-t flex flex-wrap gap-1.5" style={{ borderColor: 'var(--border-subtle)' }}>
+            {activeJob.stack.map((tech) => (
+              <span
+                key={tech}
+                className="px-2.5 py-0.5 text-[10px] font-mono rounded-lg surface-muted"
+                style={{ color: 'var(--text-secondary)' }}
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

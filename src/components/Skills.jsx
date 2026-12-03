@@ -1,134 +1,209 @@
-import React from 'react';
-import { Database, Settings, Server } from 'lucide-react';
-import { 
-  SiLaravel, 
-  SiCodeigniter, 
-  SiDjango, 
-  SiReact, 
-  SiMysql, 
-  SiHtml5, 
-  SiCss, 
-  SiGit, 
-  SiGithubactions, 
-  SiPhp, 
-  SiPython, 
+import { useState } from 'react';
+import { Sparkles } from 'lucide-react';
+import {
+  SiLaravel,
+  SiCodeigniter,
+  SiDjango,
+  SiReact,
+  SiMysql,
+  SiHtml5,
+  SiCss,
+  SiGit,
+  SiGithubactions,
+  SiPhp,
+  SiPython,
   SiJavascript,
-  SiPostman
+  SiPostman,
+  SiJira,
+  SiSqlite
 } from 'react-icons/si';
 
 export default function Skills() {
+  const [activeCategory, setActiveCategory] = useState('all');
+  const [selectedSkill, setSelectedSkill] = useState('Laravel');
+
   const categories = [
+    { id: 'all', label: 'All Stack' },
+    { id: 'backend', label: 'Backend & APIs' },
+    { id: 'frontend', label: 'Frontend & UI' },
+    { id: 'data', label: 'Databases & DevOps' }
+  ];
+
+  const allSkills = [
     {
-      title: "Core Backend",
-      colorClass: "from-indigo-500/10 to-transparent",
-      borderColor: "hover:border-indigo-500/30",
-      icon: <Server size={18} className="text-indigo-400" />,
-      skills: [
-        { name: "Laravel", icon: <SiLaravel size={16} className="text-[#FF2D20]" /> },
-        { name: "CodeIgniter", icon: <SiCodeigniter size={16} className="text-[#EE4326]" /> },
-        { name: "Django", icon: <SiDjango size={16} className="text-[#092E20]" /> },
-        { name: "PHP", icon: <SiPhp size={16} className="text-[#777BB4]" /> },
-        { name: "Python", icon: <SiPython size={16} className="text-[#3776AB]" /> },
-      ]
+      name: "Laravel",
+      category: "backend",
+      icon: <SiLaravel size={17} className="text-[#FF2D20]" />,
+      context: "Primary framework for Atom Wellness — 6-role RBAC, REST APIs, queues, and automated PDF billing."
     },
     {
-      title: "Frontend & DB",
-      colorClass: "from-purple-500/10 to-transparent",
-      borderColor: "hover:border-purple-500/30",
-      icon: <Database size={18} className="text-purple-400" />,
-      skills: [
-        { name: "React.js", icon: <SiReact size={16} className="text-[#61DAFB]" /> },
-        { name: "JavaScript", icon: <SiJavascript size={16} className="text-[#F7DF1E] rounded-sm" /> },
-        { name: "MySQL", icon: <SiMysql size={18} className="text-[#4479A1]" /> },
-        { name: "HTML5", icon: <SiHtml5 size={16} className="text-[#E34F26]" /> },
-        { name: "CSS3", icon: <SiCss size={16} className="text-[#1572B6]" /> },
-      ]
+      name: "CodeIgniter 3",
+      category: "backend",
+      icon: <SiCodeigniter size={17} className="text-[#EE4326]" />,
+      context: "Built Edusoft Institutional ERP — student/staff modules, eSSL biometric attendance, and exam workflows."
     },
     {
-      title: "DevOps & Tools",
-      colorClass: "from-emerald-500/10 to-transparent",
-      borderColor: "hover:border-emerald-500/30",
-      icon: <Settings size={18} className="text-emerald-400" />,
-      skills: [
-        { name: "Git", icon: <SiGit size={16} className="text-[#F05032]" /> },
-        { name: "CI/CD", icon: <SiGithubactions size={16} className="text-[#2088FF]" /> },
-        { name: "Postman", icon: <SiPostman size={16} className="text-[#FF6C37]" /> },
-      ]
+      name: "PHP 8.2",
+      category: "backend",
+      icon: <SiPhp size={17} className="text-[#777BB4]" />,
+      context: "Core server-side language across client-facing enterprise web applications and API integrations."
+    },
+    {
+      name: "Django",
+      category: "backend",
+      icon: <SiDjango size={17} className="text-[#44B78B]" />,
+      context: "NSDC-certified Python full-stack development, REST endpoints, ORM modeling, and auth flows."
+    },
+    {
+      name: "Python",
+      category: "backend",
+      icon: <SiPython size={17} className="text-[#3776AB]" />,
+      context: "Backend scripting, Django web services, and integrating external Python AI/OCR microservices."
+    },
+    {
+      name: "React.js",
+      category: "frontend",
+      icon: <SiReact size={17} className="text-[#0EA5E9]" />,
+      context: "Component-driven SPAs, interactive state management, and responsive UI (including this portfolio)."
+    },
+    {
+      name: "JavaScript",
+      category: "frontend",
+      icon: <SiJavascript size={17} className="text-[#EAB308] rounded-sm" />,
+      context: "Dynamic client workflows, AJAX/Fetch integrations, interactive maps, and data tables."
+    },
+    {
+      name: "HTML5",
+      category: "frontend",
+      icon: <SiHtml5 size={17} className="text-[#E34F26]" />,
+      context: "Semantic markup, accessible forms, and Blade/React template structures."
+    },
+    {
+      name: "CSS3 / Tailwind",
+      category: "frontend",
+      icon: <SiCss size={17} className="text-[#1572B6]" />,
+      context: "Responsive layouts, utility-first styling, and dark/light theme systems."
+    },
+    {
+      name: "MySQL",
+      category: "data",
+      icon: <SiMysql size={19} className="text-[#4479A1]" />,
+      context: "Relational schema design, indexing, query optimization, and transactional order/stock ledgers."
+    },
+    {
+      name: "SQLite",
+      category: "data",
+      icon: <SiSqlite size={17} className="text-[#0EA5E9]" />,
+      context: "Lightweight local & testing databases for rapid prototyping and Django applications."
+    },
+    {
+      name: "REST APIs / Swagger",
+      category: "backend",
+      icon: <SiPostman size={17} className="text-[#FF6C37]" />,
+      context: "OpenAPI 3.0 (L5-Swagger) documentation, JWT/Sanctum auth, and Postman API testing."
+    },
+    {
+      name: "Git",
+      category: "data",
+      icon: <SiGit size={17} className="text-[#F05032]" />,
+      context: "Branching workflows, pull requests, and collaborative version control in Agile teams."
+    },
+    {
+      name: "Jira",
+      category: "data",
+      icon: <SiJira size={17} className="text-[#2684FF]" />,
+      context: "Sprint planning, issue tracking, and coordinated feature delivery with cross-functional teams."
+    },
+    {
+      name: "CI/CD Pipelines",
+      category: "data",
+      icon: <SiGithubactions size={17} className="text-[#2088FF]" />,
+      context: "Automated build checks and deployment workflows to ship updates reliably."
     }
   ];
 
+  const filteredSkills =
+    activeCategory === 'all'
+      ? allSkills
+      : allSkills.filter((s) => s.category === activeCategory);
+
+  const activeSkillObj =
+    allSkills.find((s) => s.name === selectedSkill) || filteredSkills[0] || allSkills[0];
+
   return (
-    <section id="skills" className="scroll-mt-24 space-y-12">
-      {/* Section Header */}
-      <div className="flex items-center gap-2">
-        <span className="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
-        <h3 className="text-xs uppercase tracking-widest text-zinc-400 font-bold font-mono">02 / Technical Skills</h3>
+    <section id="skills" className="scroll-mt-24 space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-center gap-2.5">
+          <span className="w-2 h-2 rounded-full bg-blue-500"></span>
+          <h3 className="text-xs uppercase tracking-widest font-bold font-mono" style={{ color: 'var(--text-muted)' }}>
+            03 / Interactive Tech Stack
+          </h3>
+        </div>
+
+        <div className="flex flex-wrap gap-1.5 surface-muted p-1 rounded-xl self-start sm:self-auto">
+          {categories.map((cat) => (
+            <button
+              key={cat.id}
+              type="button"
+              onClick={() => {
+                setActiveCategory(cat.id);
+                const firstInCat =
+                  cat.id === 'all'
+                    ? allSkills[0]
+                    : allSkills.find((s) => s.category === cat.id);
+                if (firstInCat) setSelectedSkill(firstInCat.name);
+              }}
+              className={`px-3 py-1.5 rounded-lg font-mono text-[11px] font-semibold transition-all cursor-pointer ${
+                activeCategory === cat.id ? 'bg-blue-600 text-white shadow-sm' : ''
+              }`}
+              style={activeCategory !== cat.id ? { color: 'var(--text-secondary)' } : undefined}
+            >
+              {cat.label}
+            </button>
+          ))}
+        </div>
       </div>
 
-      <div className="grid md:grid-cols-3 gap-6">
-        {categories.map((cat, i) => (
-          <div 
-            key={i} 
-            className={`glass-panel rounded-2xl p-6 relative overflow-hidden group transition-all duration-300 border border-zinc-800/80 ${cat.borderColor}`}
-          >
-            {/* Ambient Background Gradient on Hover */}
-            <div className={`absolute inset-0 bg-gradient-to-br ${cat.colorClass} opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
-            
-            <div className="flex items-center gap-2.5 mb-6 relative z-10">
-              <div className="p-2 rounded-lg bg-zinc-950/80 border border-zinc-800 flex-shrink-0">
-                {cat.icon}
-              </div>
-              <h4 className="text-md font-bold text-zinc-100 font-display">{cat.title}</h4>
-            </div>
-
-            <div className="grid grid-cols-1 gap-2.5 relative z-10">
-              {cat.skills.map((skill, sIdx) => (
-                <div 
-                  key={sIdx} 
-                  className="flex items-center justify-between p-3 rounded-xl bg-zinc-950/60 border border-zinc-900/60 hover:border-zinc-800 hover:bg-zinc-900/30 hover:-translate-y-0.5 transition-all duration-300 group/skill cursor-default"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="flex-shrink-0 transition-transform group-hover/skill:scale-110">
-                      {skill.icon}
-                    </div>
-                    <span className="font-mono text-xs text-zinc-300 font-medium group-hover/skill:text-white transition-colors">
-                      {skill.name}
-                    </span>
-                  </div>
-                  
-                  {/* Subtle active indicator dot */}
-                  <span className="w-1.5 h-1.5 rounded-full bg-zinc-800 group-hover/skill:bg-indigo-500 transition-colors" />
-                </div>
-              ))}
-            </div>
-          </div>
-        ))}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        {filteredSkills.map((skill) => {
+          const isSelected = activeSkillObj.name === skill.name;
+          return (
+            <button
+              key={skill.name}
+              type="button"
+              onClick={() => setSelectedSkill(skill.name)}
+              onMouseEnter={() => setSelectedSkill(skill.name)}
+              className={`flex items-center gap-2.5 p-3.5 rounded-xl border text-left transition-all duration-200 cursor-pointer ${
+                isSelected
+                  ? 'border-blue-500 shadow-sm -translate-y-0.5'
+                  : 'surface-card hover:border-blue-500/40'
+              }`}
+              style={
+                isSelected
+                  ? { backgroundColor: 'var(--accent-soft)' }
+                  : undefined
+              }
+            >
+              <div className="flex-shrink-0">{skill.icon}</div>
+              <span
+                className="font-mono text-xs font-semibold truncate"
+                style={{ color: isSelected ? 'var(--accent)' : 'var(--text-primary)' }}
+              >
+                {skill.name}
+              </span>
+            </button>
+          );
+        })}
       </div>
 
-      {/* Modern Badge Container for Quick Look */}
-      <div className="glass-panel rounded-xl p-5 border border-zinc-800/50 flex flex-wrap gap-2.5 items-center">
-        <span className="text-[11px] font-mono text-zinc-500 font-bold uppercase tracking-wider mr-2">Quick Tags:</span>
-        {[
-          { name: "Laravel", icon: <SiLaravel className="text-[#FF2D20]" size={13} /> },
-          { name: "CodeIgniter", icon: <SiCodeigniter className="text-[#EE4326]" size={13} /> },
-          { name: "Django", icon: <SiDjango className="text-[#092E20]" size={13} /> },
-          { name: "PHP", icon: <SiPhp className="text-[#777BB4]" size={13} /> },
-          { name: "Python", icon: <SiPython className="text-[#3776AB]" size={13} /> },
-          { name: "React.js", icon: <SiReact className="text-[#61DAFB]" size={13} /> },
-          { name: "JavaScript", icon: <SiJavascript className="text-[#F7DF1E]" size={13} /> },
-          { name: "MySQL", icon: <SiMysql className="text-[#4479A1]" size={13} /> },
-          { name: "Git", icon: <SiGit className="text-[#F05032]" size={13} /> },
-          { name: "CI/CD", icon: <SiGithubactions className="text-[#2088FF]" size={13} /> },
-          { name: "Postman", icon: <SiPostman className="text-[#FF6C37]" size={13} /> },
-        ].map((tag, idx) => (
-          <span 
-            key={idx} 
-            className="flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-mono rounded bg-zinc-950 border border-zinc-900 text-zinc-400 hover:text-white hover:border-indigo-500/30 transition-all cursor-default"
-          >
-            {tag.icon}
-            <span>#{tag.name}</span>
-          </span>
-        ))}
+      <div className="surface-card rounded-xl px-4 py-3.5 flex items-start sm:items-center gap-3 border-l-4 border-l-blue-500">
+        <Sparkles size={15} className="text-blue-600 dark:text-blue-400 flex-shrink-0 mt-0.5 sm:mt-0" />
+        <p className="text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+          <strong className="font-mono mr-1.5" style={{ color: 'var(--text-primary)' }}>
+            {activeSkillObj.name}:
+          </strong>
+          {activeSkillObj.context}
+        </p>
       </div>
     </section>
   );
